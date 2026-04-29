@@ -1,4 +1,5 @@
 """Command-line interface for Stellar Agent."""
+from . import __version__
 from .client import StellarClient
 from .config import config
 from .utils.validators import is_valid_stellar_address, is_valid_amount
@@ -16,7 +17,7 @@ def prompt_and_send():
         return
     
     while True:
-        print("\n--- Stellar Agent ---")
+        print(f"\n--- Stellar Agent v{__version__} ---")
         destination = input("Enter destination public key (or type 'exit' to quit): ").strip()
         
         if destination.lower() == "exit":
